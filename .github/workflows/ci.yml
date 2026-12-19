@@ -54,5 +54,11 @@ jobs:
       - name: Check formatting
         run: mix format --check-formatted
 
+      - name: Create the database
+        run: mix ecto.create
+
+      - name: Migrate the database
+        run: mix ecto.migrate
+
       - name: Test
         run: mix test
