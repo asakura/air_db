@@ -53,7 +53,7 @@ defmodule AirDB.Repo.Migrations.AddsFlightsView do
         ]
       )
 
-    {sql_query, []} = Repo.to_sql(:all, query)
+    {sql_query, []} = AirDB.Repo.to_sql(:all, query)
 
     execute("CREATE VIEW flights_v AS #{sql_query}")
 
