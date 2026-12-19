@@ -1,6 +1,10 @@
 defmodule AirDB.Generators.DateTime do
   use ExUnitProperties
 
+  # StreamData 1.3 added date/0, time/0, naive_datetime/0 and datetime/0, which
+  # clash with the generators defined here.
+  import StreamData, except: [date: 0, time: 0, naive_datetime: 0, datetime: 0]
+
   def date() do
     gen all year <- integer(1970..2050),
             month <- integer(1..12),
